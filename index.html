@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пример HTML, CSS и JavaScript</title>
+    
+    <!-- ==========================================
+         2. CSS (ВНЕШНИЙ ВИД / "ОДЕЖДА")
+         Делает сайт красивым. Здесь мы красим фон, 
+         делаем кнопку стильной, а квадрат превращаем в круг (лампочку).
+         ========================================== -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            margin-top: 50px;
+            transition: background-color 0.5s; /* Плавная смена фона */
+        }
+
+        /* Стиль для самой "лампочки" (пока она выключена) */
+        #lightbulb {
+            width: 150px;
+            height: 150px;
+            background-color: #cccccc; /* Серая выключенная лампа */
+            border-radius: 50%; /* Делает форму круглой */
+            margin: 20px auto;
+            border: 4px solid #333;
+            transition: all 0.5s; /* Плавное включение/выключение */
+        }
+
+        /* Дополнительный класс для включенной лампочки */
+        /* JS будет добавлять и убирать этот класс */
+        .turned-on {
+            background-color: #ffde00 !important; /* Желтый цвет */
+            box-shadow: 0 0 60px #ffde00; /* Желтое свечение вокруг */
+            border-color: #b39b00 !important;
+        }
+
+        /* Темный фон страницы, когда свет выключен (для большего эффекта) */
+        .dark-room {
+            background-color: #222222;
+            color: #ffffff;
+        }
+
+        /* Стиль для кнопки */
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3; /* Кнопка темнеет при наведении (тоже CSS!) */
+            transform: scale(1.05); /* Чуть-чуть увеличивается */
+        }
+    </style>
+</head>
+<body class="dark-room"> <!-- По умолчанию комната темная -->
+
+    <!-- ==========================================
+         1. HTML (СТРУКТУРА / "СКЕЛЕТ")
+         Мы создаем элементы на странице: 
+         заголовок, блок для лампочки и кнопку.
+         ========================================== -->
+    <h1 id="main-title">Лампочка выключена (работает HTML)</h1>
+    
+    <div id="lightbulb"></div>
+    
+    <button id="magic-button">Включить свет!</button>
+
+    <!-- ==========================================
+         3. JAVASCRIPT (ЛОГИКА И ПОВЕДЕНИЕ / "МОЗГ")
+         Заставляет кнопку реагировать на клик, 
+         менять текст и зажигать лампочку.
+         ========================================== -->
+    <script>
+        // 1. JavaScript находит нужные элементы в HTML по их ID
+        const button = document.getElementById('magic-button');
+        const bulb = document.getElementById('lightbulb');
+        const title = document.getElementById('main-title');
+        const body = document.body;
+
+        // Переменная, которая помнит, включен ли свет (сейчас выключен)
+        let isLightOn = false;
+
+        // 2. Говорим JavaScript'у: "Следи за кликами по кнопке"
+        button.addEventListener('click', function() {
+            
+            // Меняем состояние на противоположное при каждом клике
+            isLightOn = !isLightOn; 
+
+            if (isLightOn) {
+                // ЕСЛИ СВЕТ ВКЛЮЧАЕТСЯ:
+                bulb.classList.add('turned-on');     // Добавляем класс CSS, который зажжет лампочку
+                body.classList.remove('dark-room');  // Убираем темный фон комнаты
+                
+                title.innerText = "Да будет свет! (сработал JavaScript)"; // Меняем текст заголовка
+                button.innerText = "Выключить свет"; // Меняем текст кнопки
+                button.style.backgroundColor = "#dc3545"; // Делаем кнопку красной
+            } else {
+                // ЕСЛИ СВЕТ ВЫКЛЮЧАЕТСЯ:
+                bulb.classList.remove('turned-on');  // Убираем класс CSS (лампочка гаснет)
+                body.classList.add('dark-room');     // Снова делаем комнату темной
+                
+                title.innerText = "Лампочка выключена (работает HTML)";
+                button.innerText = "Включить свет!";
+                button.style.backgroundColor = "#007bff"; // Возвращаем кнопке синий цвет
+            }
+        });
+    </script>
+</body>
+</html>
